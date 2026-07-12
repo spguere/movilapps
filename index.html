@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gym">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Gym Tracker</title>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <button id="backBtn" class="icon-btn hidden">‹</button>
+      <h1 id="title">Entrenos</h1>
+      <button id="addBtn" class="icon-btn">＋</button>
+    </header>
+
+    <main id="view"></main>
+
+    <nav id="tabbar">
+      <button class="tab active" data-tab="sessions">
+        <span class="tab-ico">📋</span><span>Entrenos</span>
+      </button>
+      <button class="tab" data-tab="exercises">
+        <span class="tab-ico">🏋️</span><span>Ejercicios</span>
+      </button>
+      <button class="tab" data-tab="progress">
+        <span class="tab-ico">📈</span><span>Progreso</span>
+      </button>
+      <button class="tab" data-tab="settings">
+        <span class="tab-ico">⚙️</span><span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal" class="hidden">
+    <div id="modal-card">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="./app.js"></script>
+  <script>
+    // Service worker: solo en un host real (https), no en desarrollo local.
+    if ("serviceWorker" in navigator &&
+        location.protocol === "https:" &&
+        location.hostname !== "localhost") {
+      window.addEventListener("load", () =>
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
